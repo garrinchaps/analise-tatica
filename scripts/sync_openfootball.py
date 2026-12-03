@@ -28,7 +28,7 @@ USER_AGENT = "garrinchaps-openfootball-mirror/1.0"
 MAX_FILES_PER_SEASON = 30
 MAX_FILE_BYTES = 5 * 1024 * 1024
 MAX_TOTAL_BYTES = 50 * 1024 * 1024
-FILE_RE = re.compile(r"^[a-z]{2,3}\\.\\d+\\.json$")
+FILE_RE = re.compile(r"^[a-z]{2,3}\.\d+\.json$")
 
 
 class MirrorError(RuntimeError):
