@@ -1,0 +1,115 @@
+{
+  "manifest_version": 1,
+  "generated_at": "2026-12-03T18:20:00Z",
+  "source": "openfootball/football.json",
+  "source_ref": "master",
+  "source_seasons": [
+    "2026-27",
+    "2026"
+  ],
+  "license": "CC0-1.0",
+  "license_url": "https://github.com/openfootball/football.json/blob/master/LICENSE.md",
+  "scope_note": "Fixtures e resultados. Não contém eventos, xG, escalações, estatísticas avançadas ou dados ao vivo.",
+  "total_matches": 3296,
+  "files": [
+    {
+      "path": "2026-27/de.1.json",
+      "competition_name": "Deutsche Bundesliga 2026/27",
+      "matches": 306,
+      "matches_with_full_time_score": 36,
+      "bytes": null,
+      "sha256": null,
+      "upstream_blob_sha": "c8696353819299a131f8041513f8c50ee28522a2",
+      "upstream_url": "https://github.com/openfootball/football.json/blob/master/2026-27/de.1.json",
+      "download_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/de.1.json"
+    },
+    {
+      "path": "2026-27/en.1.json",
+      "competition_name": "English Premier League 2026/27",
+      "matches": 380,
+      "matches_with_full_time_score": 50,
+      "bytes": null,
+      "sha256": null,
+      "upstream_blob_sha": "60e281f0fcc51cfca1a901353666a688cf62a8ba",
+      "upstream_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+      "download_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json"
+    },
+    {
+      "path": "2026-27/en.2.json",
+      "competition_name": "English Championship 2026/27",
+      "matches": 552,
+      "matches_with_full_time_score": 95,
+      "bytes": null,
+      "sha256": null,
+      "upstream_blob_sha": "c2b14f2a80b9cd9dc63af271ff1bf941a1324581",
+      "upstream_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+      "download_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.2.json"
+    },
+    {
+      "path": "2026-27/es.1.json",
+      "competition_name": "Spain Primera División 2026/27",
+      "matches": 380,
+      "matches_with_full_time_score": 69,
+      "bytes": null,
+      "sha256": null,
+      "upstream_blob_sha": "daf0d8a5ff04578b06ca32927bfcb6609e50797c",
+      "upstream_url": "https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+      "download_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json"
+    },
+    {
+      "path": "2026-27/fr.1.json",
+      "competition_name": "French Ligue 1 2026/27",
+      "matches": 306,
+      "matches_with_full_time_score": 45,
+      "bytes": null,
+      "sha256": null,
+      "upstream_blob_sha": "ac75f05d04f914b95d2e70d7e267fd43c32e5d4f",
+      "upstream_url": "https://github.com/openfootball/football.json/blob/master/2026-27/fr.1.json",
+      "download_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/fr.1.json"
+    },
+    {
+      "path": "2026-27/it.1.json",
+      "competition_name": "Italian Serie A 2026/27",
+      "matches": 380,
+      "matches_with_full_time_score": 50,
+      "bytes": null,
+      "sha256": null,
+      "upstream_blob_sha": "6b8e10596db7df51f98cd81bb4ea03304e784a1f",
+      "upstream_url": "https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json",
+      "download_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/it.1.json"
+    },
+    {
+      "path": "2026-27/nl.1.json",
+      "competition_name": "Netherlands Eredivisie 2026/27",
+      "matches": 306,
+      "matches_with_full_time_score": 63,
+      "bytes": null,
+      "sha256": null,
+      "upstream_blob_sha": "6968fd62fc9c539c3b9d9bb31d4e7789dee7e79d",
+      "upstream_url": "https://github.com/openfootball/football.json/blob/master/2026-27/nl.1.json",
+      "download_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/nl.1.json"
+    },
+    {
+      "path": "2026-27/pt.1.json",
+      "competition_name": "Portuguese Primeira Liga 2026/27",
+      "matches": 306,
+      "matches_with_full_time_score": 62,
+      "bytes": null,
+      "sha256": null,
+      "upstream_blob_sha": "90cb28d92b189b9d11d725a72b961757375682c4",
+      "upstream_url": "https://github.com/openfootball/football.json/blob/master/2026-27/pt.1.json",
+      "download_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/pt.1.json"
+    },
+    {
+      "path": "2026/br.1.json",
+      "competition_name": "Brasileiro Série A 2026",
+      "matches": 380,
+      "matches_with_full_time_score": 277,
+      "bytes": null,
+      "sha256": null,
+      "upstream_blob_sha": "fe1e7e9d065f92c9f3e8c5b867cad350d0bf8ada",
+      "upstream_url": "https://github.com/openfootball/football.json/blob/master/2026/br.1.json",
+      "download_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026/br.1.json"
+    }
+  ]
+}
