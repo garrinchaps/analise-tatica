@@ -1,0 +1,14 @@
+{
+  "name": "formation-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Planejador visual de formações e comparador de ocupação espacial no futebol.",
+  "scripts": {
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
