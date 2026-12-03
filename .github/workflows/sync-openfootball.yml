@@ -1,0 +1,53 @@
+name: Sync OpenFootball CC0 data
+
+on:
+  schedule:
+    - cron: "35 8 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["infra/openfootball-public-feed"]
+    paths:
+      - "scripts/sync_openfootball.py"
+      - "tests/test_openfootball_sync.py"
+      - ".github/workflows/sync-openfootball.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: openfootball-public-data-sync
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Run offline tests
+        run: python3 -m unittest discover -s tests -p "test_openfootball_sync.py" -v
+
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Run sync tests
+        run: python3 -m unittest discover -s tests -p "test_openfootball_sync.py" -v
+      - name: Fetch and validate current OpenFootball JSON
+        run: python3 scripts/sync_openfootball.py
+      - name: Commit updated data if needed
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public-data/openfootball
+          if git diff --cached --quiet; then
+            echo "Upstream unchanged; no commit needed."
+          else
+            git commit -m "data: refresh OpenFootball CC0 fixtures and results"
+            git push
+          fi
