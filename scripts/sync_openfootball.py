@@ -26,7 +26,7 @@ USER_AGENT = "garrinchaps-openfootball-mirror/1.0"
 MAX_FILES_PER_SEASON = 30
 MAX_FILE_BYTES = 5 * 1024 * 1024
 MAX_TOTAL_BYTES = 50 * 1024 * 1024
-FILE_RE = re.compile(r"^[a-z]{2,3}\\.\\d+\\.json$")
+FILE_RE = re.compile(r"^[a-z]{2,3}\.\d+\.json$")
 
 # Explicit allowlist checked against the upstream repository on 2026-12-03.
 # Update this list deliberately when a new season directory is available.
