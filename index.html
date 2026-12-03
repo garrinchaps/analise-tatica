@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="Planeje formações, movimente jogadores e compare a ocupação espacial de duas equipes.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/styles.css">
+  <title>FormationLab — laboratório de formações</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="FormationLab início">
+        <span class="brand-mark">F</span>
+        <span><strong>FormationLab</strong><small>FOOTBALL SHAPE LAB</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="offline-indicator" id="connection-status"><i></i> Pronto para usar</span>
+        <button class="button button-quiet" id="install-button" type="button" hidden>Instalar app</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">LABORATÓRIO TÁTICO</p>
+          <h1>Desenhe. Compare. <span>Entenda.</span></h1>
+          <p class="intro-copy">Monte duas estruturas, movimente os jogadores e observe como cada equipe ocupa o campo.</p>
+        </div>
+        <div class="scope-note"><span class="scope-icon">i</span><span>Esta versão analisa o desenho posicional. Não usa dados de partidas nem prevê resultados.</span></div>
+      </section>
+
+      <section class="team-controls" aria-label="Configuração das equipes">
+        <article class="team-control team-home">
+          <div class="team-heading"><span class="team-dot"></span><label for="home-name">SUA EQUIPE</label></div>
+          <input id="home-name" maxlength="28" value="Sua equipe" aria-label="Nome da sua equipe">
+          <label class="field-label" for="home-formation">Formação inicial</label>
+          <select id="home-formation"></select>
+        </article>
+        <article class="team-control team-away">
+          <div class="team-heading"><span class="team-dot"></span><label for="away-name">ADVERSÁRIO</label></div>
+          <input id="away-name" maxlength="28" value="Adversário" aria-label="Nome do adversário">
+          <label class="field-label" for="away-formation">Formação inicial</label>
+          <select id="away-formation"></select>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="section-heading">
+          <div><p class="eyebrow">CAMPO DE JOGO</p><h2>Editor de posicionamento</h2></div>
+          <div class="editor-actions">
+            <button class="button button-quiet" id="reset-button" type="button">Restaurar formações</button>
+          </div>
+        </div>
+        <div class="pitch-card">
+          <div class="pitch-toolbar">
+            <span><b class="legend-dot home-dot"></b><span id="home-name-label">Sua equipe</span></span>
+            <span class="drag-hint">Arraste os jogadores para ajustar as posições</span>
+            <span><b class="legend-dot away-dot"></b><span id="away-name-label">Adversário</span></span>
+          </div>
+          <div class="pitch-wrap">
+            <svg id="pitch" viewBox="0 0 1000 600" role="group" aria-label="Campo de futebol interativo. Arraste os jogadores para alterar o posicionamento.">
+              <defs>
+                <pattern id="grass" width="160" height="600" patternUnits="userSpaceOnUse">
+                  <rect width="80" height="600" fill="#173c35"></rect><rect x="80" width="80" height="600" fill="#1b443b"></rect>
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="1000" height="600" rx="8" fill="url(#grass)"></rect>
+              <g class="pitch-lines">
+                <rect x="24" y="24" width="952" height="552" rx="2"></rect>
+                <line x1="500" y1="24" x2="500" y2="576"></line>
+                <circle cx="500" cy="300" r="78"></circle>
+                <circle cx="500" cy="300" r="3" class="center-spot"></circle>
+                <rect x="24" y="170" width="145" height="260"></rect>
+                <rect x="24" y="232" width="54" height="136"></rect>
+                <rect x="831" y="170" width="145" height="260"></rect>
+                <rect x="922" y="232" width="54" height="136"></rect>
+                <path d="M169 238 A78 78 0 0 1 169 362"></path>
+                <path d="M831 238 A78 78 0 0 0 831 362"></path>
+                <path d="M24 270 A30 30 0 0 1 24 330"></path>
+                <path d="M976 270 A30 30 0 0 0 976 330"></path>
+              </g>
+              <g id="players-layer"></g>
+            </svg>
+          </div>
+          <div class="pitch-footer">
+            <span id="selected-player">Nenhum jogador selecionado</span>
+            <span>Use o mouse ou toque para mover. Teclas direcionais também funcionam.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="analysis-grid">
+        <article class="analysis-panel">
+          <div class="panel-title"><div><p class="eyebrow">LEITURA ESPACIAL</p><h2 id="home-analysis-title">Sua equipe</h2></div><span class="panel-tag">ESTRUTURA</span></div>
+          <div class="metric-grid" id="home-metrics"></div>
+          <h3>Observações</h3>
+          <ul class="insight-list" id="home-observations"></ul>
+          <h3>Aspectos para conferir</h3>
+          <ul class="insight-list recommendation-list" id="home-recommendations"></ul>
+        </article>
+        <article class="analysis-panel">
+          <div class="panel-title"><div><p class="eyebrow">LEITURA ESPACIAL</p><h2 id="away-analysis-title">Adversário</h2></div><span class="panel-tag">ESTRUTURA</span></div>
+          <div class="metric-grid" id="away-metrics"></div>
+          <h3>Observações</h3>
+          <ul class="insight-list" id="away-observations"></ul>
+          <h3>Aspectos para conferir</h3>
+          <ul class="insight-list recommendation-list" id="away-recommendations"></ul>
+        </article>
+      </section>
+
+      <section class="comparison-panel">
+        <div class="panel-title"><div><p class="eyebrow">COMPARAÇÃO</p><h2>Ocupação das equipes</h2></div><span class="panel-tag">LADO A LADO</span></div>
+        <ul class="comparison-list" id="comparison-insights"></ul>
+        <p class="disclaimer">As conclusões descrevem somente as coordenadas desenhadas na tela. Para avaliar comportamento tático real, é necessário analisar escalações, funções, eventos e movimentações observadas em partidas.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>FormationLab · MVP experimental</span>
+      <span>Seus ajustes ficam salvos somente neste dispositivo.</span>
+    </footer>
+  </div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

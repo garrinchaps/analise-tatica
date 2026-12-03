@@ -1,0 +1,117 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1119;
+  --panel: #121c28;
+  --panel-soft: #182433;
+  --line: #263648;
+  --text: #edf3f8;
+  --muted: #94a5b6;
+  --home: #48b7ff;
+  --away: #ff987a;
+  --accent: #a5e3d1;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at 50% -20%, #1c3040 0, var(--bg) 46%); color: var(--text); min-height: 100vh; }
+button, input, select { font: inherit; }
+button, select { cursor: pointer; }
+.app-shell { max-width: 1440px; margin: 0 auto; padding: 0 34px 28px; }
+.topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(148,165,182,.15); }
+.brand { display: flex; gap: 12px; align-items: center; color: var(--text); text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(140deg,#66d3b1,#2e8b9d); color: #07221e; font-weight: 900; font-size: 21px; }
+.brand strong { display: block; font-size: 15px; letter-spacing: .02em; }
+.brand small { display: block; color: var(--muted); font-size: 9px; letter-spacing: .19em; margin-top: 2px; }
+.topbar-actions { display: flex; gap: 15px; align-items: center; }
+.offline-indicator { color: var(--muted); font-size: 12px; display: inline-flex; gap: 8px; align-items: center; }
+.offline-indicator i { width: 7px; height: 7px; border-radius: 50%; background: #6bd6ad; box-shadow: 0 0 12px #6bd6ad66; }
+.intro { padding: 46px 0 28px; display: flex; justify-content: space-between; gap: 34px; align-items: end; }
+.eyebrow { color: #7ed6bd; font-size: 10px; font-weight: 800; letter-spacing: .19em; margin: 0 0 9px; }
+h1 { font-size: clamp(32px, 4vw, 52px); letter-spacing: -.045em; line-height: 1.02; margin: 0; }
+h1 span { color: #87d9bd; }
+.intro-copy { color: var(--muted); font-size: 14px; margin: 13px 0 0; max-width: 570px; line-height: 1.6; }
+.scope-note { max-width: 370px; display: flex; gap: 10px; color: #b6c3ce; font-size: 11px; line-height: 1.5; background: rgba(126,214,189,.08); border: 1px solid rgba(126,214,189,.18); border-radius: 12px; padding: 12px 14px; }
+.scope-icon { flex: 0 0 18px; height: 18px; display: grid; place-items: center; border: 1px solid #7ed6bd; color: #7ed6bd; border-radius: 50%; font-size: 11px; font-weight: 800; }
+.team-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0 34px; }
+.team-control, .analysis-panel, .comparison-panel, .pitch-card { background: linear-gradient(155deg,rgba(23,36,51,.97),rgba(16,26,38,.98)); border: 1px solid var(--line); border-radius: 16px; }
+.team-control { padding: 18px 20px; }
+.team-heading { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .14em; margin-bottom: 10px; }
+.team-dot, .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.team-home .team-dot, .home-dot { background: var(--home); }
+.team-away .team-dot, .away-dot { background: var(--away); }
+.team-control input { display: block; width: 100%; background: transparent; color: var(--text); border: 0; border-bottom: 1px solid #33465a; border-radius: 0; padding: 3px 0 10px; font-size: 19px; font-weight: 700; outline: none; }
+.team-control input:focus { border-color: #7ed6bd; }
+.field-label { display: block; margin: 14px 0 7px; color: var(--muted); font-size: 11px; }
+.team-control select { width: 100%; color: var(--text); background: #0f1924; border: 1px solid #34465a; border-radius: 9px; padding: 10px 12px; outline: none; }
+.team-control select:focus { border-color: #7ed6bd; }
+.section-heading, .panel-title { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.section-heading { margin-bottom: 15px; }
+h2 { margin: 0; font-size: 20px; letter-spacing: -.025em; }
+.button { border: 1px solid #35485c; border-radius: 9px; padding: 9px 12px; color: #d6e0e9; background: #182536; font-size: 11px; font-weight: 700; }
+.button:hover { border-color: #80d5bc; color: #a8efd8; }
+.button-quiet { background: transparent; }
+.pitch-card { padding: 12px 14px 10px; }
+.pitch-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 5px 13px; color: #b8c6d2; font-size: 11px; }
+.pitch-toolbar > span { display: flex; gap: 8px; align-items: center; }
+.drag-hint { color: #8396a8; font-size: 10px; }
+.pitch-wrap { border-radius: 10px; overflow: hidden; background: #173c35; touch-action: none; }
+#pitch { display: block; width: 100%; height: auto; user-select: none; }
+.pitch-lines { fill: none; stroke: rgba(235,255,245,.56); stroke-width: 2; }
+.pitch-lines .center-spot { fill: rgba(235,255,245,.8); stroke: none; }
+.player { cursor: grab; outline: none; }
+.player:active { cursor: grabbing; }
+.player-halo { fill: rgba(0,0,0,.17); stroke: rgba(255,255,255,.13); stroke-width: 2; }
+.home-player .player-core { fill: #1683c5; stroke: #a7e3ff; stroke-width: 3; }
+.away-player .player-core { fill: #c35e47; stroke: #ffd1c3; stroke-width: 3; }
+.player-label { fill: white; font-size: 11px; font-weight: 900; pointer-events: none; }
+.player.selected .player-halo { stroke: #fff; stroke-width: 4; fill: rgba(255,255,255,.15); }
+.player:focus .player-halo { stroke: #fff; stroke-width: 4; }
+.pitch-footer { display: flex; justify-content: space-between; gap: 12px; padding: 12px 4px 1px; color: #8294a6; font-size: 10px; }
+.pitch-footer #selected-player { color: #c0d0dd; font-weight: 700; }
+.analysis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 25px 0 16px; }
+.analysis-panel, .comparison-panel { padding: 20px; }
+.panel-title { margin-bottom: 18px; }
+.panel-tag { border: 1px solid #34485c; border-radius: 100px; padding: 5px 9px; color: #91a5b7; font-size: 9px; letter-spacing: .12em; font-weight: 800; }
+.metric-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 20px; }
+.metric-card { background: #0e1823; border: 1px solid #253749; border-radius: 11px; padding: 11px 10px; min-width: 0; }
+.metric-card strong { display: block; font-size: 21px; letter-spacing: -.04em; }
+.metric-card span { display: block; color: #8fa1b2; font-size: 9px; margin-top: 3px; }
+.analysis-panel h3 { color: #a9bbc9; font-size: 11px; margin: 18px 0 8px; }
+.insight-list, .comparison-list { padding: 0; margin: 0; list-style: none; }
+.insight-list li, .comparison-list li { color: #c1cdd7; font-size: 11px; line-height: 1.5; padding: 7px 0 7px 15px; border-bottom: 1px solid rgba(148,165,182,.09); position: relative; }
+.insight-list li::before, .comparison-list li::before { content: ""; width: 5px; height: 5px; background: #73cfb0; border-radius: 50%; position: absolute; left: 1px; top: 13px; }
+.recommendation-list li::before { background: #e7bb74; }
+.comparison-panel { margin: 16px 0 0; }
+.comparison-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.comparison-list li { background: #0e1823; border: 1px solid #253749; border-radius: 10px; padding: 12px 12px 12px 25px; }
+.comparison-list li::before { left: 12px; top: 18px; }
+.disclaimer { color: #8294a6; font-size: 10px; line-height: 1.55; margin: 17px 0 0; }
+.footer { display: flex; justify-content: space-between; gap: 12px; padding: 25px 2px 8px; color: #64788b; font-size: 10px; }
+@media (max-width: 850px) {
+  .app-shell { padding: 0 18px 22px; }
+  .intro { display: block; padding-top: 35px; }
+  .scope-note { margin-top: 18px; max-width: none; }
+  .analysis-grid { grid-template-columns: 1fr; }
+  .comparison-list { grid-template-columns: 1fr; gap: 7px; }
+}
+@media (max-width: 600px) {
+  .app-shell { padding: 0 12px 18px; }
+  .topbar { height: 64px; }
+  .offline-indicator { display: none; }
+  .intro { padding: 30px 2px 18px; }
+  .team-controls { grid-template-columns: 1fr; gap: 10px; margin-bottom: 25px; }
+  .team-control { padding: 15px; }
+  .section-heading { align-items: end; }
+  h2 { font-size: 18px; }
+  .pitch-card { padding: 8px; }
+  .pitch-toolbar { font-size: 9px; flex-wrap: wrap; }
+  .drag-hint { order: 3; width: 100%; }
+  .pitch-footer { display: block; line-height: 1.6; }
+  .pitch-footer span { display: block; }
+  .analysis-panel, .comparison-panel { padding: 15px; }
+  .metric-grid { grid-template-columns: repeat(2,1fr); }
+  .metric-card strong { font-size: 19px; }
+  .footer { display: block; line-height: 1.8; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .player-core, .player-halo { transition: r .08s ease, stroke-width .08s ease; }
+}
