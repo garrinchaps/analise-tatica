@@ -1,7 +1,10 @@
 import unittest
+from datetime import date
 from pathlib import Path
 
-from scripts.sync_openfootball import MirrorError, safe_destination, validate_dataset
+from scripts.sync_openfootball import (
+    MirrorError, current_seasons, safe_destination, validate_dataset,
+)
 
 
 class ValidateDatasetTests(unittest.TestCase):
@@ -64,6 +67,13 @@ class ValidateDatasetTests(unittest.TestCase):
         }
         with self.assertRaises(MirrorError):
             validate_dataset(payload, "2026-27/en.1.json")
+
+
+class SeasonSelectionTests(unittest.TestCase):
+    def test_football_and_calendar_seasons_are_derived_from_date(self):
+        self.assertEqual(current_seasons(date(2026, 12, 3)), ("2026-27", "2026"))
+        self.assertEqual(current_seasons(date(2027, 2, 1)), ("2026-27", "2027"))
+        self.assertEqual(current_seasons(date(2027, 8, 1)), ("2027-28", "2027"))
 
 
 class SafePathTests(unittest.TestCase):
