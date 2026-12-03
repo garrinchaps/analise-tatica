@@ -21,7 +21,14 @@ from urllib.request import Request, urlopen
 UPSTREAM_OWNER = "openfootball"
 UPSTREAM_REPO = "football.json"
 UPSTREAM_REF = "master"
-SEASONS = ("2026-27", "2026")
+def current_seasons(today: date | None = None) -> tuple[str, str]:
+    today = today or datetime.now(timezone.utc).date()
+    season_start = today.year if today.month >= 7 else today.year - 1
+    next_year = str(season_start + 1)[-2:]
+    return (f"{season_start}-{next_year}", str(today.year))
+
+
+SEASONS = current_seasons()
 LICENSE_ID = "CC0-1.0"
 LICENSE_URL = "https://github.com/openfootball/football.json/blob/master/LICENSE.md"
 USER_AGENT = "garrinchaps-openfootball-mirror/1.0"
